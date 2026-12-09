@@ -9,7 +9,7 @@ To go deeper than day-to-day tickets, I build **hands-on labs that reproduce rea
 break them on purpose, and document how I diagnosed and fixed each one: the evidence, the root cause,
 the fix and how to prevent it.
 
-**Tools:** Linux · Bash · Java 21 · SQL / PostgreSQL · AWS (S3, SQS, DynamoDB, CloudWatch) · systemd · nginx · OpenSSL · Git
+**Tools:** Linux · Bash · Java 21 · SQL / PostgreSQL · AWS (S3, SQS, DynamoDB, CloudWatch) · systemd · nginx · OpenSSL · Git · Kafka
 
 ## How I approach an incident
 
@@ -37,6 +37,7 @@ Each lab has a `RUNBOOK.md` with the commands, the real evidence and the fix for
 | [aws-emulator-l2-lab](https://github.com/gustavo-guevara/aws-emulator-l2-lab) | Event pipeline S3 → SQS → DLQ → DynamoDB: stuck, failed and lost messages | Advanced |
 | [sqs-consumer-l2-lab](https://github.com/gustavo-guevara/sqs-consumer-l2-lab) | Java SQS consumer: visibility timeout, poison messages, duplicates and message loss | Advanced |
 | [jvm-troubleshooting-l2-lab](https://github.com/gustavo-guevara/jvm-troubleshooting-l2-lab) | Inside the JVM: high CPU, Java deadlocks, memory leaks / OOM, thread pool exhaustion | Advanced |
+| [kafka-lag-l2-lab](https://github.com/gustavo-guevara/kafka-lag-l2-lab) | Kafka payments stream: consumer lag, poison messages, rebalance loops, silent data loss from retention | Advanced |
 
 All labs run on an Ubuntu VM (Multipass) on an Apple Silicon Mac. All data is synthetic.
 
