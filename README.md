@@ -39,6 +39,7 @@ Each lab has a `RUNBOOK.md` with the commands, the real evidence and the fix for
 | [jvm-troubleshooting-l2-lab](https://github.com/gustavo-guevara/jvm-troubleshooting-l2-lab) | Inside the JVM: high CPU, Java deadlocks, memory leaks / OOM, thread pool exhaustion | Advanced |
 | [kafka-lag-l2-lab](https://github.com/gustavo-guevara/kafka-lag-l2-lab) | Kafka payments stream: consumer lag, poison messages, rebalance loops, silent data loss from retention | Advanced |
 | [db-pool-l2-lab](https://github.com/gustavo-guevara/db-pool-l2-lab) | Java HikariCP pool exhaustion vs PostgreSQL: connection leaks, slow queries, row locks, max_connections | Advanced |
+| [slow-queries-l2-lab](https://github.com/gustavo-guevara/slow-queries-l2-lab) | PostgreSQL query optimization + Java: missing index, N+1 queries, unusable indexes, OutOfMemoryError | Advanced |
 
 All labs run on an Ubuntu VM (Multipass) on an Apple Silicon Mac. All data is synthetic.
 
