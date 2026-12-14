@@ -40,6 +40,7 @@ Each lab has a `RUNBOOK.md` with the commands, the real evidence and the fix for
 | [kafka-lag-l2-lab](https://github.com/gustavo-guevara/kafka-lag-l2-lab) | Kafka payments stream: consumer lag, poison messages, rebalance loops, silent data loss from retention | Advanced |
 | [db-pool-l2-lab](https://github.com/gustavo-guevara/db-pool-l2-lab) | Java HikariCP pool exhaustion vs PostgreSQL: connection leaks, slow queries, row locks, max_connections | Advanced |
 | [slow-queries-l2-lab](https://github.com/gustavo-guevara/slow-queries-l2-lab) | PostgreSQL query optimization + Java: missing index, N+1 queries, unusable indexes, OutOfMemoryError | Advanced |
+| [network-l2-lab](https://github.com/gustavo-guevara/network-l2-lab) | "The app can't connect": stale DNS, firewall vs wrong port, latency and packet loss, CLOSE_WAIT socket leak | Moderate |
 
 All labs run on an Ubuntu VM (Multipass) on an Apple Silicon Mac. All data is synthetic.
 
