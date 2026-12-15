@@ -41,6 +41,7 @@ Each lab has a `RUNBOOK.md` with the commands, the real evidence and the fix for
 | [db-pool-l2-lab](https://github.com/gustavo-guevara/db-pool-l2-lab) | Java HikariCP pool exhaustion vs PostgreSQL: connection leaks, slow queries, row locks, max_connections | Advanced |
 | [slow-queries-l2-lab](https://github.com/gustavo-guevara/slow-queries-l2-lab) | PostgreSQL query optimization + Java: missing index, N+1 queries, unusable indexes, OutOfMemoryError | Advanced |
 | [network-l2-lab](https://github.com/gustavo-guevara/network-l2-lab) | "The app can't connect": stale DNS, firewall vs wrong port, latency and packet loss, CLOSE_WAIT socket leak | Moderate |
+| [serverless-batch-l2-lab](https://github.com/gustavo-guevara/serverless-batch-l2-lab) | Serverless nightly batch on Lambda, Step Functions and EventBridge: did-not-run, month-end timeout, bad file, IAM AccessDenied | Advanced |
 
 All labs run on an Ubuntu VM (Multipass) on an Apple Silicon Mac. All data is synthetic.
 
