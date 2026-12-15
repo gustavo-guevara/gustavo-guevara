@@ -9,7 +9,7 @@ To go deeper than day-to-day tickets, I build **hands-on labs that reproduce rea
 break them on purpose, and document how I diagnosed and fixed each one: the evidence, the root cause,
 the fix and how to prevent it.
 
-**Tools:** Linux · Bash · Java 21 · SQL / PostgreSQL · AWS (S3, SQS, DynamoDB, CloudWatch) · systemd · nginx · OpenSSL · Git · Kafka
+**Tools:** Linux · Bash · Java 21 · Python · SQL / PostgreSQL · Kafka · AWS (Lambda, Step Functions, EventBridge, S3, SQS, SNS, DynamoDB, CloudWatch, IAM) · systemd · nginx · OpenSSL · Git
 
 ## How I approach an incident
 
@@ -22,26 +22,26 @@ the fix and how to prevent it.
 
 Each lab has a `RUNBOOK.md` with the commands, the real evidence and the fix for every incident.
 
-| Lab | What it practices | Level |
-|---|---|---|
-| [linux-java-log-analyzer](https://github.com/gustavo-guevara/linux-java-log-analyzer) | Log analysis with grep, awk and sort, plus a small Java log analyzer | Easy |
-| [linux-sysreport](https://github.com/gustavo-guevara/linux-sysreport) | Bash system health report: CPU, memory, disk, services | Easy |
-| [disk-full-l2-lab](https://github.com/gustavo-guevara/disk-full-l2-lab) | Deleted-but-open files (`df` vs `du`, `lsof`) and inode exhaustion | Easy |
-| [linux-troubleshooting-l2-lab](https://github.com/gustavo-guevara/linux-troubleshooting-l2-lab) | Two servers: SSH, permissions, name resolution, failed services | Moderate |
-| [member-api-l2-lab](https://github.com/gustavo-guevara/member-api-l2-lab) | Java REST API on systemd with PostgreSQL: outages, config and DB issues | Moderate |
-| [java-batch-l2-lab](https://github.com/gustavo-guevara/java-batch-l2-lab) | Nightly Java batch job (Maven): failures, bad input, reruns | Moderate |
-| [cloudwatch-monitoring-l2-lab](https://github.com/gustavo-guevara/cloudwatch-monitoring-l2-lab) | Metrics, alarms and a monitoring agent on an AWS emulator | Moderate |
-| [sql-support-l2-lab](https://github.com/gustavo-guevara/sql-support-l2-lab) | Reports that don't reconcile, safe bulk data fixes, EXPLAIN ANALYZE, duplicates, deadlocks, audit trail | Moderate |
-| [batch-jobs-l2-lab](https://github.com/gustavo-guevara/batch-jobs-l2-lab) | Job chain on systemd timers: late input files, idempotent reruns, silent success, stale locks | Moderate |
-| [tls-certificates-l2-lab](https://github.com/gustavo-guevara/tls-certificates-l2-lab) | Expired certificates, SAN mismatch, incomplete chains, Java truststores | Moderate |
-| [aws-emulator-l2-lab](https://github.com/gustavo-guevara/aws-emulator-l2-lab) | Event pipeline S3 → SQS → DLQ → DynamoDB: stuck, failed and lost messages | Advanced |
-| [sqs-consumer-l2-lab](https://github.com/gustavo-guevara/sqs-consumer-l2-lab) | Java SQS consumer: visibility timeout, poison messages, duplicates and message loss | Advanced |
-| [jvm-troubleshooting-l2-lab](https://github.com/gustavo-guevara/jvm-troubleshooting-l2-lab) | Inside the JVM: high CPU, Java deadlocks, memory leaks / OOM, thread pool exhaustion | Advanced |
-| [kafka-lag-l2-lab](https://github.com/gustavo-guevara/kafka-lag-l2-lab) | Kafka payments stream: consumer lag, poison messages, rebalance loops, silent data loss from retention | Advanced |
-| [db-pool-l2-lab](https://github.com/gustavo-guevara/db-pool-l2-lab) | Java HikariCP pool exhaustion vs PostgreSQL: connection leaks, slow queries, row locks, max_connections | Advanced |
-| [slow-queries-l2-lab](https://github.com/gustavo-guevara/slow-queries-l2-lab) | PostgreSQL query optimization + Java: missing index, N+1 queries, unusable indexes, OutOfMemoryError | Advanced |
-| [network-l2-lab](https://github.com/gustavo-guevara/network-l2-lab) | "The app can't connect": stale DNS, firewall vs wrong port, latency and packet loss, CLOSE_WAIT socket leak | Moderate |
-| [serverless-batch-l2-lab](https://github.com/gustavo-guevara/serverless-batch-l2-lab) | Serverless nightly batch on Lambda, Step Functions and EventBridge: did-not-run, month-end timeout, bad file, IAM AccessDenied | Advanced |
+| Lab | What it practices | Stack | Level |
+|---|---|---|---|
+| [linux-java-log-analyzer](https://github.com/gustavo-guevara/linux-java-log-analyzer) | Log analysis with grep, awk and sort, plus a small Java log analyzer | Linux · Bash · Java | Easy |
+| [linux-sysreport](https://github.com/gustavo-guevara/linux-sysreport) | Bash system health report: CPU, memory, disk, services | Linux · Bash | Easy |
+| [disk-full-l2-lab](https://github.com/gustavo-guevara/disk-full-l2-lab) | Deleted-but-open files (`df` vs `du`, `lsof`) and inode exhaustion | Linux · Bash | Easy |
+| [linux-troubleshooting-l2-lab](https://github.com/gustavo-guevara/linux-troubleshooting-l2-lab) | Two servers: SSH, permissions, name resolution, failed services | Linux · SSH · systemd | Moderate |
+| [member-api-l2-lab](https://github.com/gustavo-guevara/member-api-l2-lab) | Java REST API on systemd with PostgreSQL: outages, config and DB issues | Java · PostgreSQL · HikariCP · systemd · AWS S3 | Moderate |
+| [java-batch-l2-lab](https://github.com/gustavo-guevara/java-batch-l2-lab) | Nightly Java batch job (Maven): failures, bad input, reruns | Java · Maven · PostgreSQL · Bash · AWS S3 | Moderate |
+| [cloudwatch-monitoring-l2-lab](https://github.com/gustavo-guevara/cloudwatch-monitoring-l2-lab) | Metrics, alarms and a monitoring agent on an AWS emulator | AWS CloudWatch · SNS · SQS · systemd · Bash | Moderate |
+| [sql-support-l2-lab](https://github.com/gustavo-guevara/sql-support-l2-lab) | Reports that don't reconcile, safe bulk data fixes, EXPLAIN ANALYZE, duplicates, deadlocks, audit trail | SQL · PostgreSQL | Moderate |
+| [batch-jobs-l2-lab](https://github.com/gustavo-guevara/batch-jobs-l2-lab) | Job chain on systemd timers: late input files, idempotent reruns, silent success, stale locks | Bash · systemd timers | Moderate |
+| [tls-certificates-l2-lab](https://github.com/gustavo-guevara/tls-certificates-l2-lab) | Expired certificates, SAN mismatch, incomplete chains, Java truststores | OpenSSL · nginx · Java (keytool) | Moderate |
+| [aws-emulator-l2-lab](https://github.com/gustavo-guevara/aws-emulator-l2-lab) | Event pipeline S3 → SQS → DLQ → DynamoDB: stuck, failed and lost messages | Python · AWS S3 · SQS · DynamoDB | Advanced |
+| [sqs-consumer-l2-lab](https://github.com/gustavo-guevara/sqs-consumer-l2-lab) | Java SQS consumer: visibility timeout, poison messages, duplicates and message loss | Java · AWS SQS · systemd | Advanced |
+| [jvm-troubleshooting-l2-lab](https://github.com/gustavo-guevara/jvm-troubleshooting-l2-lab) | Inside the JVM: high CPU, Java deadlocks, memory leaks / OOM, thread pool exhaustion | Java · JVM tools · systemd | Advanced |
+| [kafka-lag-l2-lab](https://github.com/gustavo-guevara/kafka-lag-l2-lab) | Kafka payments stream: consumer lag, poison messages, rebalance loops, silent data loss from retention | Kafka · Java · systemd | Advanced |
+| [db-pool-l2-lab](https://github.com/gustavo-guevara/db-pool-l2-lab) | Java HikariCP pool exhaustion vs PostgreSQL: connection leaks, slow queries, row locks, max_connections | Java · HikariCP · PostgreSQL | Advanced |
+| [slow-queries-l2-lab](https://github.com/gustavo-guevara/slow-queries-l2-lab) | PostgreSQL query optimization + Java: missing index, N+1 queries, unusable indexes, OutOfMemoryError | Java · PostgreSQL | Advanced |
+| [network-l2-lab](https://github.com/gustavo-guevara/network-l2-lab) | "The app can't connect": stale DNS, firewall vs wrong port, latency and packet loss, CLOSE_WAIT socket leak | Linux networking · iptables · Python | Moderate |
+| [serverless-batch-l2-lab](https://github.com/gustavo-guevara/serverless-batch-l2-lab) | Serverless nightly batch on Lambda, Step Functions and EventBridge: did-not-run, month-end timeout, bad file, IAM AccessDenied | AWS Lambda · Step Functions · EventBridge · IAM · DynamoDB · Python | Advanced |
 
 All labs run on an Ubuntu VM (Multipass) on an Apple Silicon Mac. All data is synthetic.
 
