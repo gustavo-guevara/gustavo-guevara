@@ -9,7 +9,7 @@ To go deeper than day-to-day tickets, I build **hands-on labs that reproduce rea
 break them on purpose, and document how I diagnosed and fixed each one: the evidence, the root cause,
 the fix and how to prevent it.
 
-**Tools:** Linux · Bash · Java 21 · Python · SQL / PostgreSQL · Kafka · AWS (Lambda, Step Functions, EventBridge, S3, SQS, SNS, DynamoDB, CloudWatch, IAM) · systemd · nginx · OpenSSL · Git
+**Tools:** Linux · Bash · Java 21 · Python · SQL / PostgreSQL · Kafka · Spring Boot · AWS (Lambda, Step Functions, EventBridge, S3, SQS, SNS, DynamoDB, CloudWatch, IAM) · systemd · nginx · OpenSSL · Git · LangChain · Ollama · FastAPI
 
 ## How I approach an incident
 
@@ -44,6 +44,15 @@ Each lab has a `RUNBOOK.md` with the commands, the real evidence and the fix for
 | [serverless-batch-l2-lab](https://github.com/gustavo-guevara/serverless-batch-l2-lab) | Serverless nightly batch on Lambda, Step Functions and EventBridge: did-not-run, month-end timeout, bad file, IAM AccessDenied | AWS Lambda · Step Functions · EventBridge · IAM · DynamoDB · Python | Advanced |
 
 All labs run on an Ubuntu VM (Multipass) on an Apple Silicon Mac. All data is synthetic.
+
+## GenAI and Java projects
+
+| Project | What it does | Stack |
+|---|---|---|
+| [healthcare-claims-langchain](https://github.com/gustavo-guevara/healthcare-claims-langchain) | Medical claim authorization workflow: two LLM agents with tool calling, deterministic rules in between, machine-readable decisions | Python · LangChain · Groq (Llama 3.3 70B) |
+| [PDF-Chat](https://github.com/gustavo-guevara/PDF-Chat) | Chat with your PDFs, fully local: retrieval-augmented generation, no data leaves the machine | Python · FastAPI · LangChain · Chroma · Ollama |
+| [llm-parameters-demo](https://github.com/gustavo-guevara/llm-parameters-demo) | The same prompt under different sampling settings: temperature, top_k, top_p, max tokens, penalties | Python · Ollama |
+| [kafka-demo-springboot](https://github.com/gustavo-guevara/kafka-demo-springboot) | REST producer and `@KafkaListener` consumers, with two consumer groups reading the same topic | Java 17 · Spring Boot 3 · Kafka · Docker Compose |
 
 ## Contact
 
