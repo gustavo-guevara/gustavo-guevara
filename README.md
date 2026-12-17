@@ -46,7 +46,7 @@ Each lab has a `RUNBOOK.md` with the commands, the real evidence and the fix for
 
 All labs run on an Ubuntu VM (Multipass) on an Apple Silicon Mac. All data is synthetic.
 
-## GenAI and Java projects
+## Projects
 
 | Project | What it does | Stack |
 |---|---|---|
