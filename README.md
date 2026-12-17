@@ -54,6 +54,7 @@ All labs run on an Ubuntu VM (Multipass) on an Apple Silicon Mac. All data is sy
 | [PDF-Chat](https://github.com/gustavo-guevara/PDF-Chat) | Chat with your PDFs, fully local: retrieval-augmented generation, no data leaves the machine | Python · FastAPI · LangChain · Chroma · Ollama |
 | [llm-parameters-demo](https://github.com/gustavo-guevara/llm-parameters-demo) | The same prompt under different sampling settings: temperature, top_k, top_p, max tokens, penalties | Python · Ollama |
 | [kafka-demo-springboot](https://github.com/gustavo-guevara/kafka-demo-springboot) | REST producer and `@KafkaListener` consumers, with two consumer groups reading the same topic | Java 17 · Spring Boot 3 · Kafka · Docker Compose |
+| [solar-heritage-kiosk](https://github.com/gustavo-guevara/solar-heritage-kiosk) | Patented solar-powered kiosk showing 3D historical reconstructions of the spot where it stands (MX 321931 B) | Embedded Debian Linux · Solar power · Hardware |
 
 ## Contact
 
